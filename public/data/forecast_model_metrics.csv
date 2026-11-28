@@ -1,0 +1,2 @@
+model,aggregation,training_records,testing_records,test_start,mae_w,r2
+Hourly Random Forest with lag features,Hourly average power,28693,7174,2017-02-02 09:00:00+05:30,2027.79,0.9392

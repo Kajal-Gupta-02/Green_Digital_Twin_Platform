@@ -1,0 +1,180 @@
+.forecast-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  color: #26352e;
+}
+.forecast-heading,
+.forecast-chart-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+}
+.forecast-eyebrow {
+  margin: 0 0 7px;
+  color: #648875;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.15px;
+}
+.forecast-heading h2 {
+  margin: 0;
+  color: #26352e;
+  font-size: 25px;
+  font-weight: 700;
+}
+.forecast-description {
+  margin: 8px 0 0;
+  color: #78847d;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.forecast-status {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid #dce9df;
+  border-radius: 999px;
+  background: #f3f8f4;
+  color: #4d8063;
+  font-size: 11px;
+  font-weight: 600;
+}
+.forecast-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.forecast-metric-card,
+.forecast-chart-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid #e8ece8;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(35, 55, 43, 0.035);
+}
+.forecast-metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.forecast-metric-card span {
+  color: #78847d;
+  font-size: 12px;
+  font-weight: 500;
+}
+.forecast-metric-card strong {
+  color: #315f49;
+  font-size: 23px;
+  line-height: 1.2;
+}
+.forecast-metric-card small {
+  color: #89938d;
+  font-size: 10px;
+  line-height: 1.45;
+}
+.forecast-chart-heading {
+  align-items: center;
+  margin-bottom: 15px;
+}
+.forecast-chart-heading h3 {
+  margin: 0;
+  color: #2c3c33;
+  font-size: 16px;
+  font-weight: 650;
+}
+.forecast-chart-heading p {
+  margin: 6px 0 0;
+  color: #87918b;
+  font-size: 11px;
+}
+.forecast-chart {
+  width: 100%;
+  height: 310px;
+}
+.forecast-validation-chart {
+  height: 290px;
+}
+.forecast-peak {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  text-align: right;
+}
+.forecast-peak span,
+.forecast-peak small {
+  color: #87918b;
+  font-size: 10px;
+}
+.forecast-peak strong {
+  color: #315f49;
+  font-size: 17px;
+}
+.forecast-note {
+  padding: 16px 18px;
+  border-left: 3px solid #8caf99;
+  border-radius: 9px;
+  background: #f6f8f5;
+}
+.forecast-note strong {
+  color: #3d604c;
+  font-size: 12px;
+}
+.forecast-note p {
+  margin: 7px 0 0;
+  color: #69776e;
+  font-size: 11px;
+  line-height: 1.65;
+}
+.forecast-state,
+.forecast-error {
+  padding: 22px;
+  border: 1px solid #e8ece8;
+  border-radius: 12px;
+  background: #fff;
+  color: #647168;
+  font-size: 13px;
+}
+.forecast-error {
+  border-color: #f0d9d4;
+  background: #fff9f7;
+  color: #8b5146;
+}
+.forecast-error p {
+  margin: 8px 0 0;
+  line-height: 1.5;
+}
+@media (max-width: 1050px) {
+  .forecast-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .forecast-heading,
+  .forecast-chart-heading {
+    flex-direction: column;
+  }
+  .forecast-status {
+    align-self: flex-start;
+  }
+  .forecast-metric-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .forecast-metric-card {
+    padding: 14px;
+  }
+  .forecast-metric-card strong {
+    font-size: 18px;
+  }
+  .forecast-chart {
+    height: 260px;
+  }
+  .forecast-peak {
+    align-items: flex-start;
+    text-align: left;
+  }
+}

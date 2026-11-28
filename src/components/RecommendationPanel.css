@@ -1,0 +1,133 @@
+.recommendation-panel {
+  --rec-panel: var(--panel-bg, #ffffff);
+  --rec-surface: var(--surface-soft, #f5f8fa);
+  --rec-border: var(--border-color, #dce7eb);
+  --rec-text: var(--text-primary, #102a43);
+  --rec-muted: var(--text-secondary, #627d8a);
+  --rec-accent: #176b87;
+  --rec-accent-soft: #e5f3f2;
+  background: var(--rec-panel);
+  color: var(--rec-text);
+  border: 1px solid var(--rec-border);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(16, 42, 67, 0.055);
+}
+
+.recommendation-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.recommendation-kicker {
+  color: #176b87;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.recommendation-heading h3 {
+  margin: 7px 0 6px;
+  color: var(--rec-text);
+  font-size: 20px;
+}
+
+.recommendation-heading p,
+.recommendation-copy p {
+  margin: 0;
+  color: var(--rec-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.recommendation-count {
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: #e5f3f2;
+  color: #176b87;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.recommendation-list {
+  display: grid;
+  gap: 12px;
+}
+
+.recommendation-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 15px;
+  border: 1px solid var(--rec-border);
+  border-radius: 13px;
+  background: var(--rec-surface);
+}
+
+.recommendation-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: #e5f3f2;
+}
+
+.recommendation-icon.carbon { background: #e5f3f2; }
+.recommendation-icon.analysis { background: #eaf0f6; }
+.recommendation-icon.schedule { background: #edf4f4; }
+
+.recommendation-copy { min-width: 0; }
+
+.recommendation-copy h4 {
+  margin: 1px 0 5px;
+  color: var(--rec-text);
+  font-size: 14px;
+}
+
+.recommendation-metric {
+  display: inline-block;
+  margin-top: 8px;
+  color: #176b87;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.recommendation-disclaimer {
+  margin: 15px 0 0;
+  color: var(--rec-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+html[data-theme="dark"] .recommendation-panel {
+  --rec-panel: #13283a;
+  --rec-surface: #102336;
+  --rec-border: #294357;
+  --rec-text: #e8f1f5;
+  --rec-muted: #a9bdc9;
+  --rec-accent-soft: #193f50;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+html[data-theme="dark"] .recommendation-kicker,
+html[data-theme="dark"] .recommendation-metric { color: #75c9b7; }
+
+html[data-theme="dark"] .recommendation-count,
+html[data-theme="dark"] .recommendation-icon,
+html[data-theme="dark"] .recommendation-icon.carbon,
+html[data-theme="dark"] .recommendation-icon.analysis,
+html[data-theme="dark"] .recommendation-icon.schedule {
+  background: #1b4051;
+  color: #9be0d2;
+}
+
+@media (max-width: 600px) {
+  .recommendation-panel { padding: 17px; }
+  .recommendation-heading { flex-direction: column; }
+}
