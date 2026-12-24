@@ -930,3 +930,87 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   WEATHER ANALYTICS - LIGHT THEME FIX
+   Dark theme remains unchanged
+========================================= */
+
+html:not([data-theme="dark"]) .weather-page {
+  --wa-bg: #f5f8fa;
+  --wa-text: #18352c;
+  --wa-border: rgba(37, 82, 62, 0.14);
+
+  color: #18352c;
+  background:
+    radial-gradient(
+      ellipse at 12% 0%,
+      rgba(67, 160, 110, 0.07),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 100% 40%,
+      rgba(36, 101, 117, 0.05),
+      transparent 34%
+    );
+}
+
+/* Section headings */
+
+html:not([data-theme="dark"]) .weather-page .weather-section-title h2 {
+  color: #18352c;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-section-title p {
+  color: #64776d;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-section-title span,
+html:not([data-theme="dark"]) .weather-page .panel-index {
+  color: #27865b;
+}
+
+/* Dataset notice */
+
+html:not([data-theme="dark"]) .weather-page .weather-notice {
+  background: linear-gradient(
+    100deg,
+    #e5f4e9,
+    #edf5f2
+  );
+  border-color: rgba(48, 139, 91, 0.2);
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-notice p {
+  color: #405c4d;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-notice strong {
+  color: #183d2b;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-notice b {
+  color: #246d47;
+}
+
+/* Footer */
+
+html:not([data-theme="dark"]) .weather-page .weather-footnote {
+  color: #64776d;
+}
+
+/* Loading and error states */
+
+html:not([data-theme="dark"]) .weather-page .weather-state {
+  background: #ffffff;
+  border-color: rgba(37, 82, 62, 0.14);
+  color: #405c4d;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-error {
+  color: #a33e38;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-error strong {
+  color: #b42318;
+}
