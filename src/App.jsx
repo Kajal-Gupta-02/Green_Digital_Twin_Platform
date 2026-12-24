@@ -6,6 +6,7 @@ import CarbonInsightsPanel from "./components/CarbonInsightsPanel";
 import ReportsPanel from "./components/ReportsPanel";
 import NotificationCenter from "./components/NotificationCenter";
 import { useEffect, useMemo, useState } from "react";
+import WeatherAnalyticsPanel from "./components/WeatherAnalyticsPanel";
 import {
   LayoutDashboard,
   Activity,
@@ -180,6 +181,14 @@ function App() {
             </button>
 
             <button
+              className={`nav-item ${activeSection === "Weather Analytics" ? "active" : ""}`}
+              onClick={() => setActiveSection("Weather Analytics")}
+            >
+              <Cloud size={19} />
+              <span>Weather Analytics</span>
+            </button>
+
+            <button
               className={`nav-item ${activeSection === "Buildings" ? "active" : ""}`}
               onClick={() => setActiveSection("Buildings")}
             >
@@ -327,6 +336,8 @@ function App() {
           <ForecastPanel />
         ) : activeSection === "Energy Analytics" ? (
           <EnergyAnalyticsPanel />
+        ) : activeSection === "Weather Analytics" ? (
+          <WeatherAnalyticsPanel />
         ) : activeSection === "Carbon Insights" ? (
           <CarbonInsightsPanel />
         ) : activeSection === "Recommendations" ? (
