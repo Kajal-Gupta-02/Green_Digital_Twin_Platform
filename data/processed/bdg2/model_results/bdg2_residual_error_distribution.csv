@@ -1,0 +1,46 @@
+building,model,error_range,count,percentage
+Robin_education_Zenia,Energy_Only,0-5 kWh,2354,67.83861671469741
+Robin_education_Zenia,Energy_Only,5-10 kWh,794,22.881844380403457
+Robin_education_Zenia,Energy_Only,10-20 kWh,282,8.126801152737752
+Robin_education_Zenia,Energy_Only,20-50 kWh,40,1.1527377521613833
+Robin_education_Zenia,Energy_Only,Above 50 kWh,0,0.0
+Robin_education_Zenia,Energy_Temperature,0-5 kWh,2359,67.98270893371759
+Robin_education_Zenia,Energy_Temperature,5-10 kWh,789,22.737752161383284
+Robin_education_Zenia,Energy_Temperature,10-20 kWh,283,8.155619596541786
+Robin_education_Zenia,Energy_Temperature,20-50 kWh,39,1.1239193083573487
+Robin_education_Zenia,Energy_Temperature,Above 50 kWh,0,0.0
+Robin_education_Zenia,Energy_Full_Weather,0-5 kWh,2354,67.83861671469741
+Robin_education_Zenia,Energy_Full_Weather,5-10 kWh,787,22.68011527377522
+Robin_education_Zenia,Energy_Full_Weather,10-20 kWh,293,8.443804034582133
+Robin_education_Zenia,Energy_Full_Weather,20-50 kWh,36,1.037463976945245
+Robin_education_Zenia,Energy_Full_Weather,Above 50 kWh,0,0.0
+Lamb_industrial_Carla,Energy_Only,0-5 kWh,994,28.67859203693018
+Lamb_industrial_Carla,Energy_Only,5-10 kWh,678,19.56145412579342
+Lamb_industrial_Carla,Energy_Only,10-20 kWh,585,16.878245816503174
+Lamb_industrial_Carla,Energy_Only,20-50 kWh,762,21.984997114829774
+Lamb_industrial_Carla,Energy_Only,Above 50 kWh,447,12.89671090594345
+Lamb_industrial_Carla,Energy_Temperature,0-5 kWh,979,28.24581650317369
+Lamb_industrial_Carla,Energy_Temperature,5-10 kWh,677,19.53260242354299
+Lamb_industrial_Carla,Energy_Temperature,10-20 kWh,618,17.830351990767454
+Lamb_industrial_Carla,Energy_Temperature,20-50 kWh,733,21.148297749567224
+Lamb_industrial_Carla,Energy_Temperature,Above 50 kWh,459,13.242931332948643
+Lamb_industrial_Carla,Energy_Full_Weather,0-5 kWh,977,28.188113098672822
+Lamb_industrial_Carla,Energy_Full_Weather,5-10 kWh,694,20.023081361800347
+Lamb_industrial_Carla,Energy_Full_Weather,10-20 kWh,606,17.48413156376226
+Lamb_industrial_Carla,Energy_Full_Weather,20-50 kWh,728,21.004039238315062
+Lamb_industrial_Carla,Energy_Full_Weather,Above 50 kWh,461,13.30063473744951
+Hog_education_Donnie,Energy_Only,0-5 kWh,1927,55.45323741007194
+Hog_education_Donnie,Energy_Only,5-10 kWh,592,17.03597122302158
+Hog_education_Donnie,Energy_Only,10-20 kWh,456,13.12230215827338
+Hog_education_Donnie,Energy_Only,20-50 kWh,391,11.251798561151078
+Hog_education_Donnie,Energy_Only,Above 50 kWh,109,3.136690647482014
+Hog_education_Donnie,Energy_Temperature,0-5 kWh,2054,59.10791366906475
+Hog_education_Donnie,Energy_Temperature,5-10 kWh,577,16.60431654676259
+Hog_education_Donnie,Energy_Temperature,10-20 kWh,399,11.482014388489208
+Hog_education_Donnie,Energy_Temperature,20-50 kWh,352,10.129496402877699
+Hog_education_Donnie,Energy_Temperature,Above 50 kWh,93,2.6762589928057556
+Hog_education_Donnie,Energy_Full_Weather,0-5 kWh,1989,57.23741007194244
+Hog_education_Donnie,Energy_Full_Weather,5-10 kWh,584,16.805755395683452
+Hog_education_Donnie,Energy_Full_Weather,10-20 kWh,433,12.460431654676258
+Hog_education_Donnie,Energy_Full_Weather,20-50 kWh,373,10.733812949640289
+Hog_education_Donnie,Energy_Full_Weather,Above 50 kWh,96,2.762589928057554
