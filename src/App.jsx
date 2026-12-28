@@ -7,6 +7,8 @@ import ReportsPanel from "./components/ReportsPanel";
 import NotificationCenter from "./components/NotificationCenter";
 import { useEffect, useMemo, useState } from "react";
 import WeatherAnalyticsPanel from "./components/WeatherAnalyticsPanel";
+import BDG2Dashboard from "./components/BDG2Dashboard";
+
 import {
   LayoutDashboard,
   Activity,
@@ -48,6 +50,7 @@ import "./App.css";
 function App() {
   const [activeSection, setActiveSection] = useState("Dashboard");
   const [monthlyData, setMonthlyData] = useState([]);
+
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem("gdt-theme") || "light";
@@ -56,8 +59,11 @@ function App() {
     }
   });
 
+  const isBDG2 = activeSection === "BDG2 Analytics";
+
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
+
     try {
       localStorage.setItem("gdt-theme", theme);
     } catch {
@@ -174,6 +180,14 @@ function App() {
             </button>
 
             <button
+              className={`nav-item ${activeSection === "BDG2 Analytics" ? "active" : ""}`}
+              onClick={() => setActiveSection("BDG2 Analytics")}
+            >
+              <BarChart3 size={19} />
+              <span>BDG2 Analytics</span>
+            </button>
+
+            <button
               className={`nav-item ${activeSection === "Buildings" ? "active" : ""}`}
               onClick={() => setActiveSection("Buildings")}
             >
@@ -222,27 +236,33 @@ function App() {
           </div>
 
           <div className="snapshot-stat">
-            <strong>09</strong>
-            <span>Building channels</span>
+            <strong>{isBDG2 ? "03" : "09"}</strong>
+            <span>{isBDG2 ? "Selected buildings" : "Building channels"}</span>
           </div>
 
           <div className="snapshot-divider"></div>
 
           <div className="snapshot-detail">
             <span>Dataset</span>
-            <strong>I-BLEND · IIIT Delhi</strong>
+            <strong>
+              {isBDG2 ? "BDG2 · Building Genome" : "I-BLEND · IIIT Delhi"}
+            </strong>
           </div>
 
           <div className="snapshot-detail">
             <span>Historical period</span>
-            <strong>2013 – 2017</strong>
+            <strong>{isBDG2 ? "2016 – 2017" : "2013 – 2017"}</strong>
           </div>
 
           <div className="snapshot-divider"></div>
 
           <div className="snapshot-capabilities">
             <span>Platform capabilities</span>
-            <p>Energy · Weather · Forecast · Carbon</p>
+            <p>
+              {isBDG2
+                ? "Building · Model Comparison · Prediction"
+                : "Energy · Weather · Forecast · Carbon"}
+            </p>
           </div>
 
           <p className="snapshot-note">
@@ -270,7 +290,13 @@ function App() {
           <div className="topbar-actions">
             <div className="date-chip">
               <CalendarDays size={17} />
-              <span>10 Aug 2013 — 31 Dec 2017</span>
+
+              <span>
+                {isBDG2
+                  ? "01 Jan 2016 — 31 Dec 2017"
+                  : "10 Aug 2013 — 31 Dec 2017"}
+              </span>
+
               <ChevronDown size={15} />
             </div>
 
@@ -284,6 +310,7 @@ function App() {
               title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
             >
               {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
+
               <span>{theme === "light" ? "Dark mode" : "Light mode"}</span>
             </button>
 
@@ -299,7 +326,13 @@ function App() {
           </div>
         </header>
 
-        {activeSection === "Buildings" ? (
+        {/* =====================================================
+            SECTION ROUTING
+        ===================================================== */}
+
+        {activeSection === "BDG2 Analytics" ? (
+          <BDG2Dashboard />
+        ) : activeSection === "Buildings" ? (
           <BuildingExplorer />
         ) : activeSection === "Forecast" ? (
           <ForecastPanel />
@@ -316,8 +349,8 @@ function App() {
         ) : (
           <>
             {/* =====================================================
-            HERO
-        ===================================================== */}
+                HERO
+            ===================================================== */}
 
             <section className="hero-section">
               <div className="hero-copy">
@@ -424,8 +457,8 @@ function App() {
             </section>
 
             {/* =====================================================
-            KPI CARDS
-        ===================================================== */}
+                KPI CARDS
+            ===================================================== */}
 
             <section className="kpi-grid">
               <div className="metric-card energy-card">
@@ -522,12 +555,10 @@ function App() {
             </section>
 
             {/* =====================================================
-            FIRST ANALYTICS ROW
-        ===================================================== */}
+                FIRST ANALYTICS ROW
+            ===================================================== */}
 
             <section className="analytics-grid">
-              {/* ENERGY */}
-
               <div className="panel energy-panel">
                 <div className="panel-header">
                   <div>
@@ -607,8 +638,6 @@ function App() {
                 </div>
               </div>
 
-              {/* CO2 */}
-
               <div className="panel carbon-panel">
                 <div className="panel-header">
                   <div>
@@ -686,8 +715,6 @@ function App() {
                 </div>
               </div>
 
-              {/* TOP BUILDINGS */}
-
               <div className="panel ranking-panel">
                 <div className="panel-header compact">
                   <div>
@@ -732,12 +759,10 @@ function App() {
             </section>
 
             {/* =====================================================
-            MONTHLY / INSIGHT ROW
-        ===================================================== */}
+                MONTHLY / INSIGHT ROW
+            ===================================================== */}
 
             <section className="bottom-grid">
-              {/* MONTHLY TREND */}
-
               <div className="panel monthly-panel">
                 <div className="panel-header">
                   <div>
@@ -788,6 +813,7 @@ function App() {
                               stopColor="#5b9c80"
                               stopOpacity={0.25}
                             />
+
                             <stop
                               offset="100%"
                               stopColor="#5b9c80"
@@ -848,8 +874,6 @@ function App() {
                   )}
                 </div>
               </div>
-
-              {/* DATA INSIGHTS */}
 
               <div className="panel insights-panel">
                 <div className="panel-header compact">
@@ -929,16 +953,16 @@ function App() {
             </section>
 
             {/* =====================================================
-            ENERGY RECOMMENDATIONS
-        ===================================================== */}
+                ENERGY RECOMMENDATIONS
+            ===================================================== */}
 
             <section className="recommendations-section">
               <RecommendationPanel />
             </section>
 
             {/* =====================================================
-            PROJECT NOTE
-        ===================================================== */}
+                PROJECT NOTE
+            ===================================================== */}
 
             <section className="scope-note">
               <div className="scope-icon">
@@ -962,7 +986,11 @@ function App() {
         <footer className="footer">
           <span>Green Digital Twin Platform</span>
 
-          <span>I-BLEND / IIIT Delhi · Historical Analytics</span>
+          <span>
+            {isBDG2
+              ? "BDG2 · Historical Analytics"
+              : "I-BLEND / IIIT Delhi · Historical Analytics"}
+          </span>
         </footer>
       </main>
     </div>
