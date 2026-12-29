@@ -2240,3 +2240,367 @@ html[data-theme="dark"] .recommendation-copy p,
 html[data-theme="dark"] .carbon-method-note {
   color: #A9C2CF !important;
 }
+/* Restore topbar elements to the right */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end !important;
+  width: 100%;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end !important;
+  margin-left: auto !important;
+  width: auto;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   FINAL TYPOGRAPHY & READABILITY POLISH
+   Hero headers remain unchanged
+========================================= */
+
+/* Main page headings */
+main h2:not(.forecast-heading h2):not(.be-header h2):not(.carbon-heading h2):not(.reports-heading h2):not(.bdg-heading h2) {
+  font-size: 25px;
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -0.4px;
+  color: var(--text-primary, #26372f);
+}
+
+/* Section headings */
+main h3,
+main h4 {
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary, #26372f);
+}
+
+main h3 {
+  font-size: 18px;
+}
+
+main h4 {
+  font-size: 16px;
+}
+
+/* Body text and descriptions */
+main p,
+main li {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text-primary, #34483e);
+}
+
+/* Secondary descriptions */
+main small,
+main .description,
+main .subtitle,
+main .helper-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary, #52665b);
+}
+
+/* KPI values */
+main .kpi-value,
+main .metric-value,
+main .stat-value {
+  font-size: 27px;
+  font-weight: 750;
+  line-height: 1.2;
+  color: var(--text-primary, #26372f);
+  font-variant-numeric: tabular-nums;
+}
+
+/* KPI labels */
+main .kpi-label,
+main .metric-label,
+main .stat-label {
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--text-secondary, #52665b);
+}
+
+/* Tables */
+main table th {
+  font-size: 12.5px;
+  font-weight: 750;
+  letter-spacing: 0.2px;
+}
+
+main table td {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+/* Form labels and selectors */
+main label {
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+main select,
+main input,
+main textarea {
+  font-size: 14px;
+}
+
+/* Buttons */
+main button {
+  font-weight: 650;
+}
+
+/* Chart labels and legends */
+main .recharts-cartesian-axis-tick-value,
+main .recharts-legend-item-text {
+  font-size: 12px;
+  font-weight: 550;
+}
+
+main .recharts-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Improve text rendering */
+main {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* =====================================
+   CHART TYPOGRAPHY FINAL POLISH
+===================================== */
+
+/* Chart axis labels */
+main .recharts-cartesian-axis-tick-value {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  fill: var(--text-secondary, #52665b) !important;
+}
+
+/* Chart axis titles */
+main .recharts-label {
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  fill: var(--text-primary, #26372f) !important;
+}
+
+/* Chart legends */
+main .recharts-legend-item-text {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary, #26372f) !important;
+}
+
+/* Chart tooltip */
+main .recharts-tooltip-wrapper {
+  font-size: 13px;
+}
+
+main .recharts-default-tooltip {
+  border-radius: 10px !important;
+  padding: 10px 13px !important;
+}
+
+main .recharts-tooltip-label {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+main .recharts-tooltip-item {
+  font-size: 12.5px !important;
+  font-weight: 550 !important;
+}
+
+/* Chart grid clarity */
+main .recharts-cartesian-grid line {
+  opacity: 0.65;
+}
+
+/* =========================================
+   FUNCTIONAL DATE RANGE SELECTOR
+========================================= */
+
+.date-selector-wrapper {
+  position: relative;
+  display: inline-flex;
+  z-index: 100;
+}
+
+.date-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 15px;
+  border: 1px solid var(--border-color, #dce7e4);
+  border-radius: 14px;
+  background: var(--panel-bg, #ffffff);
+  color: var(--text-primary, #26372f);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.date-chip:hover:not(:disabled),
+.date-chip-open {
+  border-color: #4b9c80;
+  box-shadow: 0 3px 12px rgba(53, 132, 103, 0.12);
+}
+
+.date-chip:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.date-chevron-open {
+  transform: rotate(180deg);
+}
+
+.date-chip svg {
+  flex-shrink: 0;
+}
+
+.date-picker-popover {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 290px;
+  padding: 19px;
+  border: 1px solid var(--border-color, #dce7e4);
+  border-radius: 16px;
+  background: var(--panel-bg, #ffffff);
+  color: var(--text-primary, #26372f);
+  box-shadow: 0 14px 38px rgba(15, 40, 30, 0.16);
+  z-index: 1000;
+  animation: datePickerIn 0.2s ease;
+}
+
+@keyframes datePickerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.date-picker-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 19px;
+}
+
+.date-picker-heading strong {
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.date-picker-heading span,
+.date-picker-note {
+  font-size: 12px;
+  color: var(--text-secondary, #62756b);
+}
+
+.date-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.date-input-group label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary, #26372f);
+}
+
+.date-input-group input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border-color, #dce7e4);
+  border-radius: 9px;
+  background: var(--surface-soft, #f5f8f6);
+  color: var(--text-primary, #26372f);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.date-input-group input:focus {
+  outline: none;
+  border-color: #4b9c80;
+  box-shadow: 0 0 0 3px rgba(75, 156, 128, 0.12);
+}
+
+.date-picker-note {
+  line-height: 1.5;
+  margin: 4px 0 15px;
+}
+
+.date-picker-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.date-reset-button,
+.date-apply-button {
+  padding: 9px 13px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.date-reset-button {
+  border: 1px solid var(--border-color, #dce7e4);
+  background: transparent;
+  color: var(--text-primary, #26372f);
+}
+
+.date-apply-button {
+  border: 1px solid #247b65;
+  background: #247b65;
+  color: #ffffff;
+}
+
+.date-reset-button:hover {
+  background: var(--surface-soft, #f5f8f6);
+}
+
+.date-apply-button:hover {
+  background: #196650;
+}
+
+@media (max-width: 600px) {
+  .date-picker-popover {
+    right: -85px;
+    width: min(290px, calc(100vw - 30px));
+  }
+
+  .date-chip {
+    gap: 7px;
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+}
+.date-chip-static {
+  cursor: default;
+}
+
+.date-chip-static:hover {
+  transform: none;
+}

@@ -280,25 +280,62 @@ export default function EnergyAnalyticsPanel() {
   return (
     <section className="energy-analytics-page">
 
-      <div className="ea-page-heading">
-        <div>
-          <span className="ea-eyebrow">
-            HISTORICAL ENERGY ANALYSIS
-          </span>
+      {/* HERO HEADER */}
 
-          <h1>Energy Analytics</h1>
+      <header className="ea-hero">
+        <div className="ea-hero-content">
+          <div className="ea-hero-tag">
+            <span className="ea-hero-dot" />
+            HISTORICAL ENERGY ANALYTICS
+          </div>
+
+          <h1>
+            Energy <span>Analytics</span>
+          </h1>
 
           <p>
-            Building-level and month-wise electricity
-            consumption based on observed I-BLEND readings.
+            Explore building-level electricity consumption,
+            monthly demand patterns and energy distribution
+            using historical I-BLEND observations.
           </p>
+
+          <div className="ea-hero-meta">
+            <span>
+              <Building2 size={15} />
+              IIIT Delhi · Campus Buildings
+            </span>
+
+            <span>
+              <Activity size={15} />
+              {rows.length.toLocaleString("en-IN")} monthly records
+            </span>
+          </div>
         </div>
 
-        <div className="ea-period-chip">
+        <div className="ea-hero-art" aria-hidden="true">
+          <div className="ea-hero-orbit ea-orbit-one" />
+          <div className="ea-hero-orbit ea-orbit-two" />
+
+          <div className="ea-hero-glow" />
+
+          <div className="ea-hero-icon">
+            <Zap size={48} />
+          </div>
+
+          <div className="ea-hero-building">
+            <Building2 size={66} />
+          </div>
+
+          <div className="ea-hero-art-caption">
+            BUILDINGS × ENERGY
+          </div>
+        </div>
+
+        <div className="ea-hero-source">
           <CalendarDays size={15} />
           Aug 2013 – Dec 2017
         </div>
-      </div>
+      </header>
 
       <div className="ea-kpi-grid">
 

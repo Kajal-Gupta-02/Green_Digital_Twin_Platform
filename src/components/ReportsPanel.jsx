@@ -25,7 +25,6 @@ function financialYear(month) {
   return `${start}-${String(start + 1).slice(-2)}`;
 }
 
-// Handles quoted CSV fields, commas and escaped quotation marks.
 function parseCSV(text) {
   const rows = [];
   let row = [];
@@ -107,7 +106,6 @@ function downloadCSV(filename, headers, rows) {
   link.click();
   link.remove();
 
-  // Delay cleanup to allow the browser to begin downloading.
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
@@ -343,12 +341,15 @@ export default function ReportsPanel() {
 
   return (
     <section className="reports-page">
+
       <div className="reports-heading">
-        <div>
+        <div className="reports-hero-content">
           <span className="reports-eyebrow">
             PROJECT DATA OUTPUT
           </span>
+
           <h2>Reports & Export</h2>
+
           <p>
             Generate downloadable summaries from the analysed
             building energy dataset.
@@ -358,32 +359,48 @@ export default function ReportsPanel() {
         <div className="reports-heading-icon">
           <FileText size={25} />
         </div>
+
+        <div className="reports-hero-decoration">
+          <div className="reports-hero-orbit">
+            <div className="reports-orbit-dot" />
+          </div>
+
+          <div className="reports-hero-bars">
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
+        </div>
       </div>
 
       <div className="reports-overview">
-        <div>
+
+        <div className="reports-stat-card">
           <span><Zap size={17} /> Total energy analysed</span>
           <strong>
             {formatNumber(report.totalEnergy)} kWh
           </strong>
         </div>
 
-        <div>
+        <div className="reports-stat-card">
           <span><Leaf size={17} /> Estimated CO₂</span>
           <strong>
             {formatNumber(report.totalCO2 / 1000)} tonnes
           </strong>
         </div>
 
-        <div>
+        <div className="reports-stat-card">
           <span><Table2 size={17} /> Buildings included</span>
           <strong>{report.buildings.length}</strong>
         </div>
 
-        <div>
+        <div className="reports-stat-card">
           <span><CalendarDays size={17} /> Monthly records</span>
           <strong>{report.months.length}</strong>
         </div>
+
       </div>
 
       <div className="reports-section-title">
@@ -392,15 +409,19 @@ export default function ReportsPanel() {
       </div>
 
       <div className="reports-card-grid">
+
         <article className="report-card">
           <div className="report-card-icon">
             <Table2 size={23} />
           </div>
+
           <h3>Building-wise Report</h3>
+
           <p>
             Energy consumption and estimated carbon emissions
             for each building.
           </p>
+
           <button onClick={exportBuildings}>
             <Download size={16} /> Download CSV
           </button>
@@ -410,11 +431,14 @@ export default function ReportsPanel() {
           <div className="report-card-icon">
             <CalendarDays size={23} />
           </div>
+
           <h3>Monthly Report</h3>
+
           <p>
             Month-by-month campus energy consumption and
             estimated CO₂ emissions.
           </p>
+
           <button onClick={exportMonthly}>
             <Download size={16} /> Download CSV
           </button>
@@ -424,18 +448,23 @@ export default function ReportsPanel() {
           <div className="report-card-icon">
             <FileText size={23} />
           </div>
+
           <h3>Complete Data Report</h3>
+
           <p>
             Combined building-wise and monthly summaries in
             one spreadsheet.
           </p>
+
           <button onClick={exportCombined}>
             <Download size={16} /> Download CSV
           </button>
         </article>
+
       </div>
 
       <div className="reports-preview">
+
         <div className="reports-section-title">
           <h3>Building report preview</h3>
           <p>
@@ -452,6 +481,7 @@ export default function ReportsPanel() {
                 <th>CO₂ (tonnes)</th>
               </tr>
             </thead>
+
             <tbody>
               {report.buildings.slice(0, 5).map((item) => (
                 <tr key={item.building}>
@@ -463,6 +493,7 @@ export default function ReportsPanel() {
             </tbody>
           </table>
         </div>
+
       </div>
 
       <p className="reports-note">
@@ -471,6 +502,7 @@ export default function ReportsPanel() {
         available monthly building energy data. Missing readings
         are not imputed.
       </p>
+
     </section>
   );
 }

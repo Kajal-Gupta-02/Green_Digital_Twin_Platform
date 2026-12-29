@@ -1014,3 +1014,214 @@ html:not([data-theme="dark"]) .weather-page .weather-error {
 html:not([data-theme="dark"]) .weather-page .weather-error strong {
   color: #b42318;
 }
+
+/* =========================================
+   WEATHER ANALYTICS - COMPLETE LIGHT MODE
+   Dark mode styling remains unchanged
+========================================= */
+
+/* KPI Cards */
+html:not([data-theme="dark"]) .weather-page .weather-kpi {
+  background: linear-gradient(145deg, #ffffff, #f7fbf8) !important;
+  border: 1px solid #e1ebe4 !important;
+  box-shadow: 0 4px 15px rgba(35, 75, 51, 0.07) !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-kpi:hover {
+  border-color: rgba(var(--kpi-rgb), 0.55) !important;
+  box-shadow: 0 9px 23px rgba(35, 75, 51, 0.12) !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-kpi-label {
+  color: #64776d !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-kpi strong {
+  color: #244b37 !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-kpi-foot {
+  color: #829187 !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-kpi-unit {
+  color: var(--kpi-accent) !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-kpi-icon {
+  background: rgba(var(--kpi-rgb), 0.12) !important;
+}
+
+/* Chart Panels */
+html:not([data-theme="dark"]) .weather-page .weather-panel {
+  background: #ffffff !important;
+  border: 1px solid #e2ebe5 !important;
+  box-shadow: 0 4px 16px rgba(35, 75, 51, 0.06) !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-panel-heading h2 {
+  color: #294638 !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-panel-heading p {
+  color: #788a7e !important;
+}
+
+/* Chart Axes, Grid and Legends */
+html:not([data-theme="dark"]) .weather-page .weather-chart .recharts-cartesian-axis-tick-value {
+  fill: #687a70 !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-chart .recharts-cartesian-grid line {
+  stroke: #e5ece7 !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-chart .recharts-legend-item-text {
+  color: #5c7063 !important;
+}
+
+/* Chart Tooltips */
+html:not([data-theme="dark"]) .weather-page .weather-chart .recharts-default-tooltip {
+  background: #ffffff !important;
+  border: 1px solid #dce8df !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(30, 65, 44, 0.13) !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-chart .recharts-tooltip-label {
+  color: #294638 !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-chart .recharts-tooltip-item {
+  color: #52695b !important;
+}
+
+/* Dynamic Insight Cards */
+html:not([data-theme="dark"]) .weather-page .weather-insight-card {
+  background: linear-gradient(145deg, #ffffff, #f5faf6) !important;
+  border: 1px solid #e1ebe4 !important;
+  box-shadow: 0 4px 14px rgba(35, 75, 51, 0.06) !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-insight-card span {
+  color: #667a6d !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-insight-card strong {
+  color: #285039 !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-insight-card small {
+  color: #77887d !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-insight-card svg {
+  color: #39865c !important;
+}
+
+/* Static Insights Section */
+html:not([data-theme="dark"]) .weather-page .weather-insights {
+  background: linear-gradient(110deg, #edf7ef, #f7faf8 55%, #f1f7f4) !important;
+  border: 1px solid #dceae0 !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-insight-copy h2 {
+  color: #294638 !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-insight-copy > p {
+  color: #63776a !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .insight-points span {
+  color: #496554 !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .insight-points svg {
+  color: #39865c !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .insight-globe {
+  color: #39865c !important;
+  background: radial-gradient(circle, #d9f1e0, #eff8f1 70%) !important;
+  border-color: #a9d8b7 !important;
+  box-shadow: 0 0 30px rgba(82, 160, 105, 0.10) !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .insight-orbit {
+  border-color: rgba(72, 151, 98, 0.20) !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .insight-visual-caption {
+  color: #648a70 !important;
+}
+
+/* Model Comparison Table */
+html:not([data-theme="dark"]) .weather-page .weather-table-wrap {
+  border-color: #e0eae3 !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-table th {
+  color: #526d5c !important;
+  background: #f0f6f1 !important;
+  border-color: #e3ece5 !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-table td {
+  color: #455e4e !important;
+  border-color: #e8eee9 !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-table .best-model td {
+  background: #eaf5ed !important;
+  color: #28583a !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-table .best-model td:first-child {
+  border-left-color: #55a873 !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .best-pill {
+  color: #287447 !important;
+  background: #dcefe2 !important;
+}
+
+/* Interpretation Note */
+html:not([data-theme="dark"]) .weather-page .weather-interpretation {
+  background: #f0f7f1 !important;
+  border-color: #dceadf !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-interpretation p {
+  color: #5d7465 !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-interpretation svg {
+  color: #39865c !important;
+}
+
+/* Dataset Notice */
+html:not([data-theme="dark"]) .weather-page .weather-notice-icon {
+  color: #39865c !important;
+  background: #d9eddf !important;
+}
+
+/* Footer */
+html:not([data-theme="dark"]) .weather-page .weather-footnote {
+  color: #64776d !important;
+}
+
+/* Loading and Error */
+html:not([data-theme="dark"]) .weather-page .weather-state {
+  background: #ffffff !important;
+  border-color: #e2ebe5 !important;
+  color: #52695b !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-error {
+  color: #a33e38 !important;
+}
+
+html:not([data-theme="dark"]) .weather-page .weather-error strong {
+  color: #b42318 !important;
+}

@@ -219,10 +219,10 @@ export default function BuildingExplorer() {
   return (
     <div className="building-explorer">
 
-      {/* PAGE KA HEADER */}
+      {/* FIXED DARK HERO HEADER */}
 
       <div className="be-header">
-        <div>
+        <div className="be-hero-content">
           <span className="be-eyebrow">
             BUILDING PERFORMANCE
           </span>
@@ -254,6 +254,19 @@ export default function BuildingExplorer() {
             ))}
           </select>
         </div>
+
+        <div className="be-hero-decoration" aria-hidden="true">
+          <div className="be-hero-orbit">
+            <div className="be-orbit-dot" />
+          </div>
+          <div className="be-hero-bars">
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
+        </div>
       </div>
 
       {/* KPI CARDS */}
@@ -268,10 +281,7 @@ export default function BuildingExplorer() {
             </div>
           </div>
 
-          <h2>
-            {formatNumber(analytics.totalEnergy)}
-          </h2>
-
+          <h2>{formatNumber(analytics.totalEnergy)}</h2>
           <p>kWh · Historical observed energy</p>
         </div>
 
@@ -283,10 +293,7 @@ export default function BuildingExplorer() {
             </div>
           </div>
 
-          <h2>
-            {formatNumber(analytics.carbon, 2)}
-          </h2>
-
+          <h2>{formatNumber(analytics.carbon, 2)}</h2>
           <p>Tonnes CO₂</p>
         </div>
 
@@ -298,10 +305,7 @@ export default function BuildingExplorer() {
             </div>
           </div>
 
-          <h2>
-            {formatNumber(analytics.share, 1)}%
-          </h2>
-
+          <h2>{formatNumber(analytics.share, 1)}%</h2>
           <p>Share of total campus energy</p>
         </div>
 
@@ -313,16 +317,13 @@ export default function BuildingExplorer() {
             </div>
           </div>
 
-          <h2>
-            #{analytics.rank}
-          </h2>
-
+          <h2>#{analytics.rank}</h2>
           <p>Among 9 monitored buildings</p>
         </div>
 
       </div>
 
-      {/* MONTHLY TREND ADDED */}
+      {/* MONTHLY ENERGY TREND */}
 
       <div className="be-panel">
         <div className="be-panel-header">
@@ -331,9 +332,7 @@ export default function BuildingExplorer() {
               HISTORICAL TREND
             </span>
 
-            <h2>
-              Monthly Energy Consumption
-            </h2>
+            <h2>Monthly Energy Consumption</h2>
 
             <p>
               {analytics.buildingLabel} building
@@ -347,10 +346,7 @@ export default function BuildingExplorer() {
 
               <div>
                 <span>Highest consumption</span>
-
-                <strong>
-                  {analytics.peakMonth.label}
-                </strong>
+                <strong>{analytics.peakMonth.label}</strong>
               </div>
             </div>
           )}
@@ -392,23 +388,47 @@ export default function BuildingExplorer() {
               <CartesianGrid
                 strokeDasharray="3 3"
                 vertical={false}
-                stroke="#e8ede9"
+                stroke="var(--be-chart-grid)"
               />
 
               <XAxis
                 dataKey="label"
-                tick={{ fontSize: 10, fill: "#78857e" }}
+                tick={{
+                  fontSize: 10,
+                  fill: "var(--be-chart-muted)",
+                }}
                 interval="preserveStartEnd"
+                axisLine={{ stroke: "var(--be-chart-axis)" }}
+                tickLine={{ stroke: "var(--be-chart-axis)" }}
               />
 
               <YAxis
-                tick={{ fontSize: 10, fill: "#78857e" }}
+                tick={{
+                  fontSize: 10,
+                  fill: "var(--be-chart-muted)",
+                }}
                 tickFormatter={(value) =>
                   `${(value / 1000).toFixed(0)}k`
                 }
+                axisLine={{ stroke: "var(--be-chart-axis)" }}
+                tickLine={{ stroke: "var(--be-chart-axis)" }}
               />
 
               <Tooltip
+                contentStyle={{
+                  background: "var(--be-tooltip-bg)",
+                  border: "1px solid var(--be-tooltip-border)",
+                  borderRadius: "10px",
+                  color: "var(--be-text)",
+                  boxShadow: "var(--be-tooltip-shadow)",
+                }}
+                labelStyle={{
+                  color: "var(--be-text)",
+                  fontWeight: 600,
+                }}
+                itemStyle={{
+                  color: "var(--be-chart-line)",
+                }}
                 formatter={(value) => [
                   `${formatNumber(value, 2)} kWh`,
                   "Energy",
@@ -428,7 +448,7 @@ export default function BuildingExplorer() {
         </div>
       </div>
 
-      {/* BUILDING COMPARISON MADE */}
+      {/* BUILDING COMPARISON */}
 
       <div className="be-panel">
         <div className="be-panel-header">
@@ -461,25 +481,49 @@ export default function BuildingExplorer() {
               <CartesianGrid
                 strokeDasharray="3 3"
                 horizontal={false}
-                stroke="#e8ede9"
+                stroke="var(--be-chart-grid)"
               />
 
               <XAxis
                 type="number"
-                tick={{ fontSize: 10, fill: "#78857e" }}
+                tick={{
+                  fontSize: 10,
+                  fill: "var(--be-chart-muted)",
+                }}
                 tickFormatter={(value) =>
                   `${(value / 1000000).toFixed(1)}M`
                 }
+                axisLine={{ stroke: "var(--be-chart-axis)" }}
+                tickLine={{ stroke: "var(--be-chart-axis)" }}
               />
 
               <YAxis
                 type="category"
                 dataKey="name"
                 width={100}
-                tick={{ fontSize: 11, fill: "#78857e" }}
+                tick={{
+                  fontSize: 11,
+                  fill: "var(--be-chart-muted)",
+                }}
+                axisLine={{ stroke: "var(--be-chart-axis)" }}
+                tickLine={{ stroke: "var(--be-chart-axis)" }}
               />
 
               <Tooltip
+                contentStyle={{
+                  background: "var(--be-tooltip-bg)",
+                  border: "1px solid var(--be-tooltip-border)",
+                  borderRadius: "10px",
+                  color: "var(--be-text)",
+                  boxShadow: "var(--be-tooltip-shadow)",
+                }}
+                labelStyle={{
+                  color: "var(--be-text)",
+                  fontWeight: 600,
+                }}
+                itemStyle={{
+                  color: "var(--be-chart-line)",
+                }}
                 formatter={(value) => [
                   `${formatNumber(value, 2)} kWh`,
                   "Energy",
@@ -518,7 +562,6 @@ export default function BuildingExplorer() {
 
           <div className="be-insight-card">
             <span>01</span>
-
             <h3>Consumption Position</h3>
 
             <p>
@@ -531,7 +574,6 @@ export default function BuildingExplorer() {
 
           <div className="be-insight-card">
             <span>02</span>
-
             <h3>Peak Consumption Month</h3>
 
             <p>
@@ -543,7 +585,6 @@ export default function BuildingExplorer() {
 
           <div className="be-insight-card">
             <span>03</span>
-
             <h3>Campus Contribution</h3>
 
             <p>

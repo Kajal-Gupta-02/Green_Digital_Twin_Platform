@@ -1,67 +1,249 @@
+
 .energy-analytics-page {
   width: 100%;
   padding: 28px 30px 36px;
   color: #26372f;
   animation: eaFadeIn 0.25s ease;
 }
+
 @keyframes eaFadeIn {
   from {
     opacity: 0;
     transform: translateY(5px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-.ea-page-heading {
+
+/* ================================
+   ENERGY ANALYTICS HERO
+================================ */
+
+.ea-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 20px;
+  min-height: 238px;
   margin-bottom: 22px;
+  padding: 30px 34px;
+  border: 1px solid rgba(134, 195, 164, 0.22);
+  border-radius: 22px;
+  background:
+    linear-gradient(
+      100deg,
+      rgba(7, 22, 27, 0.98) 0%,
+      rgba(9, 32, 34, 0.96) 48%,
+      rgba(11, 43, 42, 0.82) 100%
+    );
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.20),
+    inset 0 1px rgba(255, 255, 255, 0.04);
 }
-.ea-eyebrow,
-.ea-panel-kicker {
-  display: block;
-  color: #67927c;
-  font-size: 9px;
+
+.ea-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 78% 48%,
+      rgba(83, 181, 133, 0.16),
+      transparent 32%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(7, 20, 25, 0.25),
+      transparent 75%
+    );
+}
+
+.ea-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+}
+
+.ea-hero-tag {
+  display: flex;
+  align-items: center;
+  color: #83dba7;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1.15px;
-  margin-bottom: 7px;
+  letter-spacing: 1.45px;
 }
-.ea-page-heading h1 {
+
+.ea-hero-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: #78e5a8;
+  box-shadow: 0 0 12px #78e5a8;
+}
+
+.ea-hero h1 {
+  margin: 12px 0 8px;
+  color: #f4fff7;
+  font-size: clamp(30px, 3.6vw, 43px);
+  font-weight: 750;
+  letter-spacing: -0.9px;
+  line-height: 1.08;
+}
+
+.ea-hero h1 span {
+  color: #80e3a8;
+}
+
+.ea-hero-content > p {
+  max-width: 520px;
   margin: 0;
-  font-size: clamp(23px, 2.2vw, 30px);
-  letter-spacing: -0.8px;
-  color: #23362c;
+  color: #b4c9c2;
+  font-size: 13px;
+  line-height: 1.65;
 }
-.ea-page-heading p,
-.ea-panel-heading p {
-  margin: 7px 0 0;
-  color: #829088;
-  font-size: 12px;
-  line-height: 1.6;
+
+.ea-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+  margin-top: 21px;
 }
-.ea-period-chip,
-.ea-peak-chip {
+
+.ea-hero-meta span {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-  border: 1px solid #e3ebe5;
-  border-radius: 9px;
-  background: #fff;
-  color: #63756b;
-  padding: 9px 12px;
-  font-size: 10px;
+  gap: 7px;
+  color: #c8d9d1;
+  font-size: 11px;
 }
+
+.ea-hero-meta svg {
+  color: #7be0a6;
+  flex-shrink: 0;
+}
+
+/* Hero decorative artwork */
+
+.ea-hero-art {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 8%;
+  width: 245px;
+  height: 200px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.ea-hero-orbit {
+  position: absolute;
+  border: 1px solid rgba(126, 220, 166, 0.18);
+  border-radius: 50%;
+}
+
+.ea-orbit-one {
+  width: 175px;
+  height: 175px;
+}
+
+.ea-orbit-two {
+  width: 225px;
+  height: 225px;
+  border-color: rgba(126, 220, 166, 0.10);
+}
+
+.ea-hero-glow {
+  position: absolute;
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  background: rgba(80, 190, 133, 0.13);
+  filter: blur(25px);
+}
+
+.ea-hero-icon {
+  position: absolute;
+  top: 30px;
+  right: 55px;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 1px solid rgba(130, 226, 169, 0.25);
+  border-radius: 22px;
+  background: rgba(110, 205, 151, 0.10);
+  color: #8ce6b0;
+  transform: rotate(8deg);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.ea-hero-building {
+  position: absolute;
+  bottom: 26px;
+  left: 45px;
+  display: grid;
+  place-items: center;
+  width: 95px;
+  height: 85px;
+  border: 1px solid rgba(130, 226, 169, 0.20);
+  border-radius: 18px;
+  background: rgba(110, 205, 151, 0.08);
+  color: rgba(148, 225, 180, 0.82);
+  transform: rotate(-7deg);
+}
+
+.ea-hero-art-caption {
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  color: rgba(160, 218, 184, 0.62);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ea-hero-source {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid rgba(146, 206, 169, 0.22);
+  border-radius: 8px;
+  background: rgba(7, 25, 27, 0.72);
+  color: #c4ddd0;
+  font-size: 10px;
+  backdrop-filter: blur(8px);
+}
+
+.ea-hero-source svg {
+  color: #83dba7;
+}
+
+/* ================================
+   KPI CARDS
+================================ */
+
 .ea-kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 13px;
   margin-bottom: 17px;
 }
+
 .ea-kpi-card {
   min-width: 0;
   background: #fff;
@@ -70,6 +252,7 @@
   padding: 16px;
   box-shadow: 0 3px 14px #26413109;
 }
+
 .ea-kpi-icon {
   width: 33px;
   height: 33px;
@@ -78,28 +261,34 @@
   place-items: center;
   margin-bottom: 12px;
 }
+
 .ea-kpi-icon.green {
   color: #4d9275;
   background: #eaf4ed;
 }
+
 .ea-kpi-icon.blue {
   color: #648dbb;
   background: #edf3fa;
 }
+
 .ea-kpi-icon.peach {
   color: #d28c76;
   background: #fbf0eb;
 }
+
 .ea-kpi-icon.purple {
   color: #927ab3;
   background: #f2eef8;
 }
+
 .ea-kpi-card > span {
   display: block;
   color: #849087;
   font-size: 10px;
   margin-bottom: 6px;
 }
+
 .ea-kpi-card > strong {
   display: block;
   color: #2c4336;
@@ -107,20 +296,28 @@
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
+
 .ea-kpi-card > strong.ea-kpi-building {
   font-size: 17px;
 }
+
 .ea-kpi-card > small {
   display: block;
   color: #9aa59e;
   font-size: 9px;
   margin-top: 6px;
 }
+
+/* ================================
+   CHART PANELS
+================================ */
+
 .ea-chart-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 15px;
 }
+
 .ea-panel {
   min-width: 0;
   background: #fff;
@@ -129,9 +326,11 @@
   padding: 19px 18px 13px;
   box-shadow: 0 3px 14px #26413109;
 }
+
 .ea-panel.ea-wide {
   grid-column: span 2;
 }
+
 .ea-panel-heading {
   display: flex;
   align-items: flex-start;
@@ -139,6 +338,16 @@
   gap: 15px;
   min-height: 55px;
 }
+
+.ea-panel-kicker {
+  display: block;
+  color: #67927c;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.15px;
+  margin-bottom: 7px;
+}
+
 .ea-panel-heading h2 {
   margin: 0;
   color: #2b4035;
@@ -146,26 +355,46 @@
   font-weight: 700;
   letter-spacing: -0.15px;
 }
+
 .ea-panel-heading p {
+  margin: 5px 0 0;
+  color: #829088;
   font-size: 10px;
-  margin-top: 5px;
+  line-height: 1.6;
 }
+
 .ea-chart {
   width: 100%;
   height: 340px;
   margin-top: 8px;
 }
+
 .ea-pie-chart {
   height: 290px;
 }
+
 .ea-peak-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
   flex-shrink: 0;
+  border: 1px solid #e3ebe5;
+  border-radius: 9px;
+  background: #fff;
+  color: #63756b;
   padding: 7px 10px;
   font-size: 9px;
 }
+
 .ea-peak-chip strong {
   color: #4d9275;
 }
+
+/* ================================
+   DATA INTERPRETATION
+================================ */
+
 .ea-method-note {
   display: flex;
   gap: 13px;
@@ -177,17 +406,24 @@
   border-radius: 9px;
   background: #f8fbf8;
 }
+
 .ea-method-note strong {
   min-width: 105px;
   color: #456d56;
   font-size: 10px;
 }
+
 .ea-method-note p {
   margin: 0;
   color: #78877e;
   font-size: 10px;
   line-height: 1.65;
 }
+
+/* ================================
+   LOADING AND ERROR STATES
+================================ */
+
 .ea-state,
 .ea-error {
   padding: 24px;
@@ -197,46 +433,503 @@
   color: #617268;
   font-size: 13px;
 }
+
 .ea-error {
   border-left: 3px solid #d98c7d;
 }
+
 .ea-error strong {
   color: #8d5147;
 }
+
 .ea-error p {
   font-size: 12px;
   line-height: 1.6;
 }
+
 .ea-error code {
   overflow-wrap: anywhere;
 }
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 1150px) {
+  .ea-hero-art {
+    right: 4%;
+    opacity: 0.65;
+  }
+
+  .ea-hero-content {
+    max-width: 570px;
+  }
+}
+
 @media (max-width: 1100px) {
   .ea-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+@media (max-width: 800px) {
+  .ea-hero {
+    min-height: 225px;
+    padding: 25px 22px;
+  }
+
+  .ea-hero-art {
+    right: -5%;
+    opacity: 0.28;
+  }
+
+  .ea-hero-content {
+    max-width: 75%;
+  }
+
+  .ea-hero-source {
+    right: 16px;
+    bottom: 14px;
+  }
+}
+
 @media (max-width: 760px) {
   .energy-analytics-page {
     padding: 20px 14px 28px;
   }
-  .ea-page-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+
   .ea-chart-grid {
     grid-template-columns: 1fr;
   }
+
   .ea-panel.ea-wide {
     grid-column: span 1;
   }
+
   .ea-panel {
     padding: 15px 12px 10px;
   }
+
   .ea-chart {
     height: 300px;
   }
+
   .ea-method-note {
     flex-direction: column;
     gap: 6px;
   }
+}
+
+@media (max-width: 560px) {
+  .ea-hero {
+    padding: 23px 19px 55px;
+  }
+
+  .ea-hero h1 {
+    font-size: 30px;
+  }
+
+  .ea-hero-content {
+    max-width: 100%;
+  }
+
+  .ea-hero-art {
+    right: -24%;
+    opacity: 0.17;
+  }
+
+  .ea-hero-meta {
+    gap: 9px;
+    flex-direction: column;
+    margin-top: 15px;
+  }
+
+  .ea-hero-source {
+    left: 19px;
+    right: auto;
+    bottom: 13px;
+  }
+
+  .ea-kpi-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .ea-kpi-card {
+    padding: 13px;
+  }
+
+  .ea-panel-heading {
+    flex-direction: column;
+  }
+}
+
+/* =========================================
+   DARK THEME - KPI CARDS
+========================================= */
+
+.ea-kpi-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    #102a27 0%,
+    #142f2b 55%,
+    #193a32 100%
+  );
+  border: 1px solid rgba(117, 190, 150, 0.20);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.14),
+    inset 0 1px rgba(255, 255, 255, 0.035);
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ea-kpi-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(
+    circle,
+    rgba(105, 205, 151, 0.10),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.ea-kpi-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(117, 210, 158, 0.42);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.ea-kpi-card > span {
+  color: #a9c2b6;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ea-kpi-card > strong {
+  color: #f0fff5;
+  font-size: clamp(19px, 1.8vw, 24px);
+  font-weight: 750;
+  text-shadow: 0 0 18px rgba(119, 220, 161, 0.10);
+}
+
+.ea-kpi-card > strong.ea-kpi-building {
+  color: #8ee3ad;
+  font-size: 18px;
+}
+
+.ea-kpi-card > small {
+  color: #8ba99a;
+  font-size: 10px;
+}
+
+/* KPI icon backgrounds */
+
+.ea-kpi-icon.green {
+  color: #83e2a8;
+  background: rgba(87, 190, 130, 0.16);
+  border: 1px solid rgba(112, 218, 154, 0.18);
+}
+
+.ea-kpi-icon.blue {
+  color: #8db9ed;
+  background: rgba(100, 151, 215, 0.16);
+  border: 1px solid rgba(130, 174, 229, 0.18);
+}
+
+.ea-kpi-icon.peach {
+  color: #f0ad91;
+  background: rgba(220, 143, 112, 0.15);
+  border: 1px solid rgba(231, 165, 137, 0.18);
+}
+
+.ea-kpi-icon.purple {
+  color: #c2a5ed;
+  background: rgba(164, 132, 208, 0.16);
+  border: 1px solid rgba(187, 157, 224, 0.18);
+}
+
+/* =========================================
+   DARK THEME - CHART PANELS
+========================================= */
+
+.ea-panel {
+  background: linear-gradient(
+    145deg,
+    #102723 0%,
+    #142d29 55%,
+    #17342e 100%
+  );
+  border: 1px solid rgba(117, 190, 150, 0.19);
+  border-radius: 14px;
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.13),
+    inset 0 1px rgba(255, 255, 255, 0.025);
+  transition: border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ea-panel:hover {
+  border-color: rgba(117, 210, 158, 0.30);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.19);
+}
+
+.ea-panel-heading h2 {
+  color: #effbf3;
+  font-size: 15px;
+}
+
+.ea-panel-heading p {
+  color: #9bb5a8;
+}
+
+.ea-panel-kicker {
+  color: #80dba4;
+}
+
+/* Peak month chip */
+
+.ea-peak-chip {
+  background: rgba(94, 181, 127, 0.10);
+  border: 1px solid rgba(117, 210, 158, 0.24);
+  color: #b5d4c2;
+}
+
+.ea-peak-chip strong {
+  color: #8ce3ad;
+}
+
+/* =========================================
+   DARK THEME - CHART TOOLTIP
+========================================= */
+
+.ea-chart .recharts-tooltip-wrapper {
+  outline: none;
+}
+
+.ea-chart .recharts-default-tooltip {
+  background: #102a25 !important;
+  border: 1px solid rgba(126, 211, 160, 0.30) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.30) !important;
+  padding: 10px 13px !important;
+}
+
+.ea-chart .recharts-tooltip-label {
+  color: #e8fff0 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+.ea-chart .recharts-tooltip-item {
+  color: #a9d9bb !important;
+  font-size: 11px !important;
+}
+
+.ea-chart .recharts-legend-item-text {
+  color: #b8cfc2 !important;
+  font-size: 10px !important;
+}
+
+.ea-chart .recharts-legend-wrapper {
+  color: #b8cfc2;
+}
+
+/* =========================================
+   DARK THEME - DATA INTERPRETATION
+========================================= */
+
+.ea-method-note {
+  background: linear-gradient(
+    110deg,
+    #112b26,
+    #17352d
+  );
+  border: 1px solid rgba(117, 190, 150, 0.20);
+  border-left: 3px solid #75c995;
+}
+
+.ea-method-note strong {
+  color: #8ee0aa;
+}
+
+.ea-method-note p {
+  color: #a9c2b5;
+}
+
+/* =========================================
+   ENERGY ANALYTICS - LIGHT MODE
+   Dark mode styling remains unchanged
+========================================= */
+
+html:not([data-theme="dark"]) .energy-analytics-page {
+  color: #263b30;
+}
+
+/* KPI Cards */
+html:not([data-theme="dark"]) .energy-analytics-page .ea-kpi-card {
+  background: linear-gradient(145deg, #ffffff, #f8fbf9) !important;
+  border: 1px solid #e1ebe4 !important;
+  box-shadow: 0 4px 15px rgba(35, 75, 51, 0.07) !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-kpi-card:hover {
+  border-color: #a9d3b7 !important;
+  box-shadow: 0 9px 22px rgba(35, 75, 51, 0.12) !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-kpi-card > span {
+  color: #718278 !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-kpi-card > strong {
+  color: #234b36 !important;
+  text-shadow: none !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-kpi-card > strong.ea-kpi-building {
+  color: #277b50 !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-kpi-card > small {
+  color: #89988e !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-kpi-card::before {
+  background: radial-gradient(
+    circle,
+    rgba(105, 190, 135, 0.09),
+    transparent 70%
+  );
+}
+
+/* KPI Icons */
+html:not([data-theme="dark"]) .energy-analytics-page .ea-kpi-icon.green {
+  color: #39865c !important;
+  background: #e9f5ed !important;
+  border: 1px solid #d5eadb !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-kpi-icon.blue {
+  color: #477cae !important;
+  background: #edf4fb !important;
+  border: 1px solid #dce9f5 !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-kpi-icon.peach {
+  color: #c47b62 !important;
+  background: #fbf0eb !important;
+  border: 1px solid #f2dfd6 !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-kpi-icon.purple {
+  color: #8668ad !important;
+  background: #f2eef9 !important;
+  border: 1px solid #e6def2 !important;
+}
+
+/* Chart Panels */
+html:not([data-theme="dark"]) .energy-analytics-page .ea-panel {
+  background: #ffffff !important;
+  border: 1px solid #e3ebe5 !important;
+  box-shadow: 0 4px 16px rgba(35, 75, 51, 0.06) !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-panel:hover {
+  border-color: #c5ddcc !important;
+  box-shadow: 0 8px 22px rgba(35, 75, 51, 0.09) !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-panel-heading h2 {
+  color: #294638 !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-panel-heading p {
+  color: #788a7e !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-panel-kicker {
+  color: #43865d !important;
+}
+
+/* Peak Month Chip */
+html:not([data-theme="dark"]) .energy-analytics-page .ea-peak-chip {
+  background: #f1f7f2 !important;
+  border: 1px solid #dce9df !important;
+  color: #64766a !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-peak-chip strong {
+  color: #318052 !important;
+}
+
+/* Chart Axes and Grid */
+html:not([data-theme="dark"]) .energy-analytics-page .ea-chart .recharts-cartesian-axis-tick-value {
+  fill: #687a70 !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-chart .recharts-cartesian-grid line {
+  stroke: #e5ece7 !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-chart .recharts-legend-item-text {
+  color: #5c7063 !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-chart .recharts-tooltip-wrapper {
+  outline: none;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-chart .recharts-default-tooltip {
+  background: #ffffff !important;
+  border: 1px solid #dce8df !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(30, 65, 44, 0.13) !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-chart .recharts-tooltip-label {
+  color: #294638 !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-chart .recharts-tooltip-item {
+  color: #52695b !important;
+}
+
+/* Method Note */
+html:not([data-theme="dark"]) .energy-analytics-page .ea-method-note {
+  background: linear-gradient(110deg, #f2f8f3, #f8fbf9) !important;
+  border: 1px solid #dfeae2 !important;
+  border-left: 3px solid #69a980 !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-method-note strong {
+  color: #34734c !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-method-note p {
+  color: #66796d !important;
+}
+
+/* Loading and Error */
+html:not([data-theme="dark"]) .energy-analytics-page .ea-state {
+  background: #ffffff !important;
+  border-color: #e2ebe5 !important;
+  color: #52695b !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-error {
+  background: #fffafa !important;
+  color: #80564f !important;
+}
+
+html:not([data-theme="dark"]) .energy-analytics-page .ea-error strong {
+  color: #a34f45 !important;
 }

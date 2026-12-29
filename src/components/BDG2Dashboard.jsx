@@ -55,7 +55,6 @@ const number = (value, decimals = 2) =>
     minimumFractionDigits: decimals,
   });
 
-// CSV loader
 async function loadCSV(path) {
   const response = await fetch(path);
 
@@ -92,7 +91,6 @@ async function loadCSV(path) {
     });
 }
 
-// Prepare prediction records only once
 function preparePredictions(rows) {
   return rows.map((row) => ({
     timestamp: row.target_timestamp,
@@ -103,7 +101,6 @@ function preparePredictions(rows) {
   }));
 }
 
-// Reduce chart points without changing original evaluation data
 function downsampleData(data, maxPoints = MAX_CHART_POINTS) {
   if (data.length <= maxPoints) {
     return data;
@@ -119,31 +116,33 @@ function downsampleData(data, maxPoints = MAX_CHART_POINTS) {
   return sampled;
 }
 
-export default function BDG2Dashboard() {
+export default function BDG2Dashboard({
+  selectedBuilding: externalSelectedBuilding,
+  onBuildingChange,
+}) {
   const [metrics, setMetrics] = useState([]);
+  const [predictionsByBuilding, setPredictionsByBuilding] = useState({});
 
-  const [predictionsByBuilding, setPredictionsByBuilding] =
-    useState({});
+  const selectedBuilding =
+    BUILDINGS[externalSelectedBuilding]
+      ? externalSelectedBuilding
+      : "Robin_education_Zenia";
 
-  const [selectedBuilding, setSelectedBuilding] = useState(
-    "Robin_education_Zenia"
-  );
+  const setSelectedBuilding = (building) => {
+    if (onBuildingChange) {
+      onBuildingChange(building);
+    }
+  };
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Load all CSV files once
   useEffect(() => {
     let cancelled = false;
 
     async function fetchDashboardData() {
       try {
-        const [
-          metricRows,
-          robin,
-          lamb,
-          hog,
-        ] = await Promise.all([
+        const [metricRows, robin, lamb, hog] = await Promise.all([
           loadCSV("/data/bdg2/bdg2_model_metrics.csv"),
           loadCSV("/data/bdg2/Robin_education_Zenia_predictions.csv"),
           loadCSV("/data/bdg2/Lamb_industrial_Carla_predictions.csv"),
@@ -152,7 +151,6 @@ export default function BDG2Dashboard() {
 
         if (cancelled) return;
 
-        // Organize predictions by building once
         const organizedPredictions = {
           Robin_education_Zenia: preparePredictions(robin),
           Lamb_industrial_Carla: preparePredictions(lamb),
@@ -177,26 +175,20 @@ export default function BDG2Dashboard() {
     };
   }, []);
 
-  // Direct lookup instead of filtering all prediction records on every click
   const selectedPredictions =
     predictionsByBuilding[selectedBuilding] || [];
 
-  // Prepare lightweight chart data
   const chartPredictions = useMemo(
     () => downsampleData(selectedPredictions),
     [selectedPredictions]
   );
 
-  // Selected building model metrics
   const buildingMetrics = useMemo(
     () =>
-      metrics.filter(
-        (row) => row.building === selectedBuilding
-      ),
+      metrics.filter((row) => row.building === selectedBuilding),
     [metrics, selectedBuilding]
   );
 
-  // Best model based on MAE
   const bestModel = useMemo(() => {
     if (!buildingMetrics.length) return null;
 
@@ -205,7 +197,6 @@ export default function BDG2Dashboard() {
     );
   }, [buildingMetrics]);
 
-  // Overall test observations across all three buildings
   const totalTestRows = useMemo(
     () =>
       metrics
@@ -244,8 +235,11 @@ export default function BDG2Dashboard() {
 
   return (
     <section className="bdg-page">
+
+      {/* PAGE HERO */}
+
       <div className="bdg-heading">
-        <div>
+        <div className="bdg-hero-content">
           <span className="bdg-eyebrow">
             BUILDING DATA GENOME PROJECT 2
           </span>
@@ -253,23 +247,39 @@ export default function BDG2Dashboard() {
           <h1>BDG2 Analytics Explorer</h1>
 
           <p>
-            Historical hourly electricity analysis and
-            predictive model evaluation across three
-            selected buildings.
+            Historical hourly electricity analysis and predictive
+            model evaluation across three selected buildings.
           </p>
         </div>
 
         <div className="bdg-period-chip">
           <CalendarDays size={15} />
-          Jan 2016 – Dec 2017
+          <span>Jan 2016 – Dec 2017</span>
+        </div>
+
+        <div className="bdg-hero-decoration" aria-hidden="true">
+          <div className="bdg-hero-orbit">
+            <div className="bdg-orbit-dot" />
+          </div>
+
+          <div className="bdg-hero-bars">
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
         </div>
       </div>
+
+      {/* CONTEXT NOTE */}
 
       <div className="bdg-context-note">
         <strong>Separate experimental dataset</strong>
         <span>
-          BDG2 results are analysed independently from
-          I-BLEND. Values and units are dataset-specific.
+          BDG2 results are analysed independently from I-BLEND.
+          Values and units are dataset-specific.
         </span>
       </div>
 
@@ -374,9 +384,8 @@ export default function BDG2Dashboard() {
               <h2>Model Performance Comparison</h2>
 
               <p>
-                Lower MAE and RMSE indicate smaller
-                prediction errors. Higher R² indicates
-                stronger fit to observed values.
+                Lower MAE and RMSE indicate smaller prediction errors.
+                Higher R² indicates stronger fit to observed values.
               </p>
             </div>
           </div>
@@ -434,10 +443,9 @@ export default function BDG2Dashboard() {
               <h2>Actual vs Predicted Electricity</h2>
 
               <p>
-                Hourly observed electricity and model
-                predictions for the selected building.
-                This is test-period evaluation, not live
-                forecasting.
+                Hourly observed electricity and model predictions
+                for the selected building. This is test-period
+                evaluation, not live forecasting.
               </p>
             </div>
           </div>
@@ -456,12 +464,17 @@ export default function BDG2Dashboard() {
                 <CartesianGrid
                   strokeDasharray="3 3"
                   vertical={false}
-                  stroke="#e7ece8"
+                  stroke="var(--bdg-chart-grid)"
                 />
 
                 <XAxis
                   dataKey="timestamp"
-                  tick={{ fill: "#718078", fontSize: 9 }}
+                  tick={{
+                    fill: "var(--bdg-chart-axis)",
+                    fontSize: 9,
+                  }}
+                  axisLine={{ stroke: "var(--bdg-chart-axis)" }}
+                  tickLine={{ stroke: "var(--bdg-chart-axis)" }}
                   interval="preserveStartEnd"
                   tickFormatter={(value) =>
                     String(value).slice(5, 16)
@@ -469,10 +482,23 @@ export default function BDG2Dashboard() {
                 />
 
                 <YAxis
-                  tick={{ fill: "#718078", fontSize: 10 }}
+                  tick={{
+                    fill: "var(--bdg-chart-axis)",
+                    fontSize: 10,
+                  }}
+                  axisLine={{ stroke: "var(--bdg-chart-axis)" }}
+                  tickLine={{ stroke: "var(--bdg-chart-axis)" }}
                 />
 
                 <Tooltip
+                  contentStyle={{
+                    background: "var(--bdg-tooltip-bg)",
+                    border: "1px solid var(--bdg-tooltip-border)",
+                    borderRadius: "9px",
+                    color: "var(--bdg-text)",
+                    boxShadow: "var(--bdg-tooltip-shadow)",
+                  }}
+                  labelStyle={{ color: "var(--bdg-text)" }}
                   labelFormatter={(value) => value}
                   formatter={(value, name) => [
                     `${number(value, 2)} kWh`,
@@ -480,7 +506,12 @@ export default function BDG2Dashboard() {
                   ]}
                 />
 
-                <Legend />
+                <Legend
+                  wrapperStyle={{
+                    color: "var(--bdg-chart-legend)",
+                    fontSize: "12px",
+                  }}
+                />
 
                 <Line
                   type="monotone"
@@ -544,8 +575,7 @@ export default function BDG2Dashboard() {
               <h2>MAE by Model</h2>
 
               <p>
-                Absolute error comparison for the selected
-                building.
+                Absolute error comparison for the selected building.
               </p>
             </div>
           </div>
@@ -564,12 +594,17 @@ export default function BDG2Dashboard() {
                 <CartesianGrid
                   strokeDasharray="3 3"
                   vertical={false}
-                  stroke="#e7ece8"
+                  stroke="var(--bdg-chart-grid)"
                 />
 
                 <XAxis
                   dataKey="model"
-                  tick={{ fill: "#718078", fontSize: 9 }}
+                  tick={{
+                    fill: "var(--bdg-chart-axis)",
+                    fontSize: 9,
+                  }}
+                  axisLine={{ stroke: "var(--bdg-chart-axis)" }}
+                  tickLine={{ stroke: "var(--bdg-chart-axis)" }}
                   tickFormatter={(value) =>
                     value === "Energy_Only"
                       ? "Energy"
@@ -580,10 +615,23 @@ export default function BDG2Dashboard() {
                 />
 
                 <YAxis
-                  tick={{ fill: "#718078", fontSize: 10 }}
+                  tick={{
+                    fill: "var(--bdg-chart-axis)",
+                    fontSize: 10,
+                  }}
+                  axisLine={{ stroke: "var(--bdg-chart-axis)" }}
+                  tickLine={{ stroke: "var(--bdg-chart-axis)" }}
                 />
 
                 <Tooltip
+                  contentStyle={{
+                    background: "var(--bdg-tooltip-bg)",
+                    border: "1px solid var(--bdg-tooltip-border)",
+                    borderRadius: "9px",
+                    color: "var(--bdg-text)",
+                    boxShadow: "var(--bdg-tooltip-shadow)",
+                  }}
+                  labelStyle={{ color: "var(--bdg-text)" }}
                   formatter={(value) => [
                     `${number(value, 3)} kWh`,
                     "MAE",
@@ -618,8 +666,8 @@ export default function BDG2Dashboard() {
               <h2>Test Dataset Summary</h2>
 
               <p>
-                Evaluation coverage for the selected
-                building and its three model variants.
+                Evaluation coverage for the selected building
+                and its three model variants.
               </p>
             </div>
           </div>
@@ -670,13 +718,12 @@ export default function BDG2Dashboard() {
         <strong>Methodology & interpretation</strong>
 
         <p>
-          BDG2 buildings are evaluated independently using
-          hourly historical electricity data from 2016–2017.
-          The displayed actual-versus-predicted values come
-          from held-out test observations. The chart uses
-          representative sampled points for visualization,
-          while model metrics are calculated using the complete
-          test observations. Weather features are compared
+          BDG2 buildings are evaluated independently using hourly
+          historical electricity data from 2016–2017. The displayed
+          actual-versus-predicted values come from held-out test
+          observations. The chart uses representative sampled points
+          for visualization, while model metrics are calculated using
+          the complete test observations. Weather features are compared
           experimentally; their contribution varies by building.
           These results do not represent live IoT monitoring,
           automated control, or guaranteed energy savings.

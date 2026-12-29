@@ -1,3 +1,4 @@
+
 import RecommendationPanel from "./components/RecommendationPanel";
 import ForecastPanel from "./components/ForecastPanel";
 import EnergyAnalyticsPanel from "./components/EnergyAnalyticsPanel";
@@ -17,7 +18,6 @@ import {
   Leaf,
   Lightbulb,
   FileText,
-  Search,
   ChevronDown,
   ArrowUpRight,
   Zap,
@@ -58,6 +58,11 @@ function App() {
       return "light";
     }
   });
+
+  // Selected BDG2 building
+  const [selectedBDG2Building, setSelectedBDG2Building] = useState(
+    "Robin_education_Zenia",
+  );
 
   const isBDG2 = activeSection === "BDG2 Analytics";
 
@@ -279,25 +284,20 @@ function App() {
         {/* TOP BAR */}
 
         <header className="topbar">
-          <div className="search-box">
-            <Search size={19} />
-            <input
-              type="text"
-              placeholder="Search building, metric or insight..."
-            />
-          </div>
-
           <div className="topbar-actions">
-            <div className="date-chip">
-              <CalendarDays size={17} />
+            <div className="date-selector-wrapper">
+              <div
+                className="date-chip date-chip-static"
+                aria-label="Historical dataset period"
+              >
+                <CalendarDays size={17} />
 
-              <span>
-                {isBDG2
-                  ? "01 Jan 2016 — 31 Dec 2017"
-                  : "10 Aug 2013 — 31 Dec 2017"}
-              </span>
-
-              <ChevronDown size={15} />
+                <span>
+                  {isBDG2
+                    ? "01 Jan 2016 — 31 Dec 2017"
+                    : "10 Aug 2013 — 31 Dec 2017"}
+                </span>
+              </div>
             </div>
 
             <button
@@ -331,7 +331,10 @@ function App() {
         ===================================================== */}
 
         {activeSection === "BDG2 Analytics" ? (
-          <BDG2Dashboard />
+          <BDG2Dashboard
+            selectedBuilding={selectedBDG2Building}
+            onBuildingChange={setSelectedBDG2Building}
+          />
         ) : activeSection === "Buildings" ? (
           <BuildingExplorer />
         ) : activeSection === "Forecast" ? (
